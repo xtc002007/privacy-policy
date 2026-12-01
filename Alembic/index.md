@@ -1,64 +1,59 @@
 # Privacy Policy for Alembic
 
-**Last Updated:** January 19, 2026
+**Last Updated:** December 1, 2026
 
-At Alembic ("we," "our," or "us"), we recognize that your personal notes, documents, and voice recordings act as your "Second Brain." We are committed to protecting your privacy and ensuring you have full control over your data.
+At Alembic ("we," "our," or "us"), we respect that your notes, documents, and voice recordings are deeply personal. Alembic is engineered with a **Local-First architecture** so you remain in full control of your knowledge base.
 
-This Privacy Policy explains how Alembic collects, uses, and discloses information about you when you use our mobile application (the "App").
+This Privacy Policy explains how **Alembic: AI Note Taker & Scan** (`com.alembic.app`) handles your information when you use our mobile application.
 
-## 1. Information We Collect
+---
 
-### A. Information You Provide to Us
+## 1. Data Storage & Architecture
 
-We collect information you directly create or import into the App:
+### A. Local-First Personal Knowledge (On-Device)
+- **Notes, Tables, Photos, Audio & Chats**: Your saved notes, scanned photos, audio recordings, extracted Markdown tables, and knowledge taxonomy data are stored **locally on your device** in a local Realm database and local file storage.
+- Alembic does **not** automatically upload or mirror your personal note library to cloud servers (no background cloud note sync).
 
-- **Content**: This includes text notes, photos, documents, and voice recordings you capture.
-- **Account Information**: If you create an account, we store your email address and profile preferences (e.g., profession role).
-- **Structured Data**: Data extracted by our AI from your content (e.g., transcripts, identified tasks, structured tables).
+### B. Account, Subscription & Quota Data (Stored on Cloud Backend)
+If you choose to create an optional account or make an in-app purchase, we store only minimal operational records on our AWS backend (PostgreSQL over TLS):
+- **Account Credentials (Optional)**: Username, optional email address, hashed password, and generated `user_id` when you register or sign in. Guest mode works without creating an account.
+- **Purchase & Subscription Status**: Product tier, subscription status, and order verification metadata from Google Play Billing / Apple IAP.
+- **Device Quota Identifier**: A pseudonymous app-scoped `deviceId` used solely to grant free starter AI credits and prevent abuse.
 
-### B. Permissions We Request
+---
 
-To provide our core features, we require access to the following device capabilities:
+## 2. How AI Processing Works (Ephemeral Inference)
 
-- **Camera**: To capture images of documents, whiteboards, or physical objects for Visual AI analysis.
-- **Microphone**: To record high-fidelity voice notes and meetings for transcription and summarization.
-- **Photo Library / Storage**: To allow you to import existing images or audio files into the App.
+When you actively tap a feature that requires cloud AI intelligence—such as Visual Photo-to-Table OCR scanning, Deepgram Speech Transcription, or Grounded AI Chat—only the requested payload is sent over encrypted **HTTPS/TLS** to third-party inference providers:
+- **Speech-to-Text**: Deepgram Nova-2 API processes uploaded audio clips in real time and returns transcripts directly to your device.
+- **Vision & Text Distillation**: LLM inference APIs process scanned document images or text prompts and return structured Markdown tables and summaries directly to your device.
+- **No AI Training & No Data Selling**: We **never sell** your data, do **not** run third-party ad SDKs, and do **not** allow your notes, photos, or recordings to be used to train public AI models.
 
-## 2. How We Use Artificial Intelligence (AI)
+---
 
-Alembic utilizes advanced AI technologies (e.g., Google Gemini, Deepgram) to process your data.
+## 3. Permissions We Request
 
-- **Data Processing**: When you use features like "Visual Scan" or "Transcribe," the relevant media file is temporarily sent to our secure cloud processors.
-- **No Training on User Data**: We do not use your personal notes, audio, or images to train our public AI models. Your data remains yours.
-- **Transient Processing**: For AI analysis, data is processed in memory and is not permanently stored on AI provider servers as training data.
+- **Camera**: Capture multi-column documents, receipts, lab reports, and meeting whiteboards.
+- **Microphone**: Record voice memos and live meetings for local playback and on-demand transcription.
+- **Photo Library / Storage**: Import existing document images or export/copy your notes.
 
-## 3. Data Storage and Sync
+---
 
-- **Local First**: Alembic is designed with a "Local First" architecture. Your data is stored locally on your device using an encrypted database (Realm).
-- **Cloud Sync**: If enabled, encrypted synchronization allows you to access your notes across devices.
+## 4. Your Rights, Control & Account Deletion
 
-## 4. Data Sharing
+- **In-App Account & Data Deletion**: Signed-in users can permanently delete their cloud account, subscription/device links, and all local notes inside the app via **`Me` → `Data & Privacy` → `Delete Account & Data`**.
+- **Web Deletion Portal**: You may also request deletion anytime via our [Account Deletion Portal](https://xtc002007.github.io/privacy-policy/Alembic/DeleteAccount.html).
+- **Instant Local Wipe**: Guest and signed-in users can wipe 100% of local notes and media at any time via **`Me` → `Clear All Local Data`**.
 
-We do not sell your personal data. We only share information in the following limited circumstances:
+---
 
-- **Service Providers**: We use trusted third-party providers (Google Cloud, Deepgram) strictly for the purpose of executing AI tasks (transcription, image recognition).
-- **Legal Compliance**: We may disclose information if required by law or legal process.
+## 5. Children's Privacy
 
-## 5. Your Rights and Choices
+Alembic is rated for general productivity and is not directed at children under 13. We do not knowingly collect personal information from children.
 
-- **Access & Export**: You can access and view all your notes within the App.
-- **Deletion**: You can delete specific notes or request full account deletion. Deleting a note permanently removes it from our database.
-- **Permissions**: You can revoke Camera or Microphone access at any time through your device settings, though this will disable related AI capture features.
+---
 
-## 6. Children's Privacy
+## 6. Contact Us
 
-Alembic is not directed at children under the age of 13. We do not knowingly collect personal information from children.
-
-## 7. Changes to This Policy
-
-We may update this Privacy Policy from time to time. If we make material changes, we will notify you through the App or by updating the date at the top of this policy.
-
-## 8. Contact Us
-
-If you have any questions about this Privacy Policy, please contact us at:  
-[xtc021@qq.com](mailto:xtc021@qq.com)
+If you have any questions about privacy, data safety, or deletion requests, please contact support at:  
+**[xtc002007@gmail.com](mailto:xtc002007@gmail.com)**
